@@ -1,0 +1,336 @@
+/* =========================
+           GLOBAL STYLES
+        ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #696cff;
+  --primary-dark: #5558e8;
+  --dark: #20243a;
+  --text: #697386;
+  --background: #f5f6fc;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(105, 108, 255, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(0, 201, 167, 0.12),
+      transparent 35%
+    ),
+    var(--background);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* =========================
+           BACKGROUND DECORATION
+        ========================= */
+
+.circle {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.circle-one {
+  width: 220px;
+  height: 220px;
+  background: rgba(105, 108, 255, 0.1);
+  top: -70px;
+  right: -60px;
+}
+
+.circle-two {
+  width: 180px;
+  height: 180px;
+  background: rgba(0, 201, 167, 0.1);
+  bottom: -50px;
+  left: -40px;
+}
+
+/* =========================
+           MAIN CONTAINER
+        ========================= */
+
+.notice-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 55px 45px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(34, 40, 80, 0.1);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* =========================
+           ICON
+        ========================= */
+
+.notice-icon {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #696cff, #9295ff);
+  color: #fff;
+  font-size: 42px;
+  box-shadow: 0 12px 30px rgba(105, 108, 255, 0.3);
+  animation: floating 3s ease-in-out infinite;
+}
+
+/* =========================
+           STATUS
+        ========================= */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  margin-bottom: 22px;
+  border-radius: 50px;
+  background: #fff5dc;
+  color: #b77900;
+  border: 1px solid #ffe5a3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #f0ad27;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+/* =========================
+           CONTENT
+        ========================= */
+
+h1 {
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+  color: var(--dark);
+}
+
+h1 span {
+  color: var(--primary);
+}
+
+.description {
+  max-width: 450px;
+  margin: 0 auto 15px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.project-name {
+  color: var(--dark);
+  font-weight: 700;
+}
+
+/* =========================
+           DIVIDER
+        ========================= */
+
+.divider {
+  width: 55px;
+  height: 4px;
+  margin: 28px auto;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #696cff, #00c9a7);
+}
+
+/* =========================
+           INFORMATION
+        ========================= */
+
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 18px;
+  margin: 25px 0;
+  background: #f6f7ff;
+  border: 1px solid #e8eaff;
+  border-radius: 14px;
+}
+
+.info-box i {
+  color: var(--primary);
+  font-size: 20px;
+  margin-top: 3px;
+}
+
+.info-box h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--dark);
+}
+
+.info-box p {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* =========================
+           BUTTON
+        ========================= */
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(105, 108, 255, 0.22);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(105, 108, 255, 0.3);
+}
+
+/* =========================
+           FOOTER
+        ========================= */
+
+.footer {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+  color: #a0a6b5;
+  font-size: 11px;
+}
+
+.footer strong {
+  color: #777f91;
+}
+
+/* =========================
+           ANIMATIONS
+        ========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 173, 39, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(240, 173, 39, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 173, 39, 0);
+  }
+}
+
+/* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+@media (max-width: 576px) {
+  body {
+    padding: 18px;
+  }
+
+  .notice-container {
+    padding: 40px 22px;
+    border-radius: 20px;
+  }
+
+  .notice-icon {
+    width: 85px;
+    height: 85px;
+    font-size: 35px;
+    border-radius: 23px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .back-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
